@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wagging Tails — Petshop Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;900&family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7ff;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+      --accent1: #FF6B6B;
+      --accent2: #FFD93D;
+      --accent3: #6BCB77;
+      --accent4: #4D96FF;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 18px rgba(22,22,40,0.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,#fff7ff 0%, #f0fbff 100%);
+      color:#223;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .logo{
+      width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent4),var(--accent1));
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-family:'Baloo 2';font-size:20px;box-shadow:var(--shadow);
+    }
+    .title{line-height:1}
+    .title h1{margin:0;font-family:'Baloo 2';font-size:20px}
+    .title p{margin:0;color:var(--muted);font-size:13px}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .search{
+      display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:var(--shadow);
+      min-width:260px;gap:8px
+    }
+    .search input{border:0;outline:0;font-size:14px;background:transparent;width:100%}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent4));color:#fff;padding:10px 14px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+    .secondary{background:transparent;border:2px solid rgba(34,34,34,0.06);padding:8px 12px}
+
+    main{display:grid;grid-template-columns:300px 1fr;gap:20px}
+    /* sidebar */
+    .sidebar{background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));padding:18px;border-radius:16px;box-shadow:var(--shadow);height:calc(100vh - 120px);overflow:auto}
+    .sidebar h3{margin:0 0 10px 0}
+    .filters{display:flex;flex-direction:column;gap:10px}
+    .chip{display:inline-flex;align-items:center;padding:8px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));cursor:pointer;border:1px solid rgba(34,34,34,0.05)}
+    .price-range{display:flex;gap:8px;align-items:center}
+
+    /* content */
+    .content{display:flex;flex-direction:column;gap:18px}
+    .top-stats{display:flex;gap:14px}
+    .stat{flex:1;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+    .stat .num{font-weight:800;font-size:18px}
+    .offers{display:flex;gap:12px;align-items:center}
+    .offer-card{flex:1;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent3));color:#123;box-shadow:var(--shadow);min-width:180px}
+
+    .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .card .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800}
+    .badge{font-size:12px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,0.06)}
+
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));padding:6px 8px;border-radius:8px}
+
+    footer{margin-top:18px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));box-shadow:var(--shadow)}
+
+    /* small devices */
+    @media (max-width:900px){
+      main{grid-template-columns:1fr;}
+      .sidebar{height:auto}
+      .search{min-width:unset}
+    }
+
+    /* playful accent shapes */
+    .hero-shapes{position:fixed;right:10px;bottom:10px;opacity:0.12;pointer-events:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">WT</div>
+      <div class="title">
+        <h1>Wagging Tails</h1>
+        <p>Happy pets • Affordable care • Fast online delivery</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.5" cy="11.5" r="5.5" stroke="#888" stroke-width="1.6"/></svg>
+        <input id="search" placeholder="Search pets, food, toys..." />
+      </div>
+      <button class="btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filters">
+        <div>
+          <p><strong>Pet types</strong></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <div class="chip" onclick="filterType('all')">All</div>
+            <div class="chip" onclick="filterType('dog')">Dogs</div>
+            <div class="chip" onclick="filterType('cat')">Cats</div>
+            <div class="chip" onclick="filterType('bird')">Birds</div>
+            <div class="chip" onclick="filterType('fish')">Fish</div>
+            <div class="chip" onclick="filterType('small')">Small Pets</div>
+          </div>
+        </div>
+
+        <div>
+          <p><strong>Sort & Availability</strong></p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <select id="sort" onchange="renderCatalog()" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="popular">Most Popular</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:8px"><input id="deliveryOnly" type="checkbox" onchange="renderCatalog()"/> Online delivery</label>
+          </div>
+        </div>
+
+        <div>
